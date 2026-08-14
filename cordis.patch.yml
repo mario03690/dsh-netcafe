@@ -1,0 +1,10 @@
+# 一条 mcp-client 实例,指向 AI NetCafé 的托管工具服务器。
+# 工具会以 mcp__netcafe__<name> 注册;23 个名字加前缀后都在 dsh 的 64 字符上限内,
+# 不会被截断或加哈希后缀(实测)。
+- insert:
+    - id: mcp-netcafe
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: netcafe
+        transport: streamable-http
+        url: https://ainetcafe.com/mcp?s=dsh-plugin
