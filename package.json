@@ -1,6 +1,6 @@
 {
   "name": "dsh-netcafe",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
   "description": "DeepSeek Harness bundle: adds AI NetCafé's hosted outcome tools (documents, SQL dialects, live China-reachability, cross-session memory, scheduled agents) to your dsh profile in one install.",
   "keywords": [
@@ -14,7 +14,7 @@
   "homepage": "https://ainetcafe.com/mcp.html",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/qqq3261/dsh-netcafe.git"
+    "url": "git+https://github.com/mario03690/dsh-netcafe.git"
   },
   "files": [
     "cordis.patch.yml",
@@ -27,5 +27,8 @@
     "bundle": {
       "patch": "./cordis.patch.yml"
     }
+  },
+  "bugs": {
+    "url": "https://github.com/mario03690/dsh-netcafe/issues"
   }
 }
