@@ -1,8 +1,8 @@
 {
   "name": "dsh-netcafe",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "type": "module",
-  "description": "DeepSeek Harness bundle: adds AI NetCafé's hosted outcome tools (documents, SQL dialects, live China-reachability, cross-session memory, scheduled agents) to your dsh profile in one install.",
+  "description": "DeepSeek Harness bundle: adds AI NetCafé's hosted outcome tools to your dsh profile in one install — invoice batches and bank statements that arithmetic-check themselves, SQL dialect transpile, mainland-China reachability from a real China Mobile vantage point, cross-session memory, and scheduled agents that run on our servers.",
   "keywords": [
     "dsh",
     "dsh-plugin",

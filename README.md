@@ -10,11 +10,12 @@ to hand-write the YAML. If you'd rather write those six lines yourself,
 
 ## What you get
 
-Tools register as `mcp__netcafe__<name>`. The main endpoint exposes 23 curated tools; a few worth
+Tools register as `mcp__netcafe__<name>`. The main endpoint exposes 24 curated tools; a few worth
 naming:
 
 | Tool | What it does |
 |---|---|
+| `extract_invoices` | A batch of up to 20 invoices → one ledger-ready table. Every row is checked **in code** — net + tax must equal gross — and the batch total is re-added independently, so a row the model misread is flagged with the exact difference instead of quietly landing in your books. Mixed currencies get no batch total on purpose: adding them would be an accounting error. |
 | `extract_statement` | Bank/credit statement PDF → structured transactions, **with an arithmetic reconciliation check** (opening + credits − debits = closing). If it doesn't balance, it says so and points at the row where the running total first breaks, instead of handing you clean-looking wrong data. |
 | `extract_tables` | Tables out of PDFs, with schema alignment — give it a target column set and heterogeneous documents come back on the same columns. Rows it isn't sure about are flagged, not guessed. |
 | `transpile_sql` | SQL between dialects (mysql, postgres, bigquery, snowflake, clickhouse, doris, starrocks, …). Deterministic — a real parser, not a model — so the same input always gives the same output, and syntax errors come back with line and column. |
