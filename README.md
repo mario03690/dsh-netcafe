@@ -26,6 +26,30 @@ naming:
 
 Full list: <https://ainetcafe.com/tools>
 
+## Or install just one pack
+
+One `dsh` profile rarely needs both spreadsheet cleanup and the Chinese lunar calendar, and every
+tool description costs tokens on every session. So the same tools are also served as four focused
+endpoints — pick one and you only pay the context cost of what you actually use.
+
+| Pack | Endpoint | What it is |
+|---|---|---|
+| Tables | `/mcp/table` | Messy CSV in, clean checkable table out. Dedupe, merge, transpose, wide→long, find what differs between two tables, reconcile two ledgers. |
+| Dev kit | `/mcp/dev` | JSON↔YAML, validate JSON, line diff, regex test, JWT decode, SQL dialect transpile, timezone and unit conversion. |
+| Doc flow | `/mcp/paper` | Markdown → PDF / Word / PowerPoint / EPUB / HTML, and PDFs merged, split, rotated, watermarked. |
+| China facts | `/mcp/cn` | Mainland reachability from a real China backbone, statutory holidays **including make-up workdays**, offline ID and mobile-number validation, lunar calendar. |
+
+To use one instead of the full catalogue, comment out the `mcp-netcafe` row in
+`cordis.patch.yml` and uncomment the pack you want — the rows are already there.
+
+All four are listed in the [official MCP registry](https://registry.modelcontextprotocol.io) as
+`com.ainetcafe/netcafe-tables`, `-devkit`, `-docflow` and `-china`.
+
+**Nothing in these four packs calls a language model or a third-party API.** They compute locally on
+our own servers, so results are deterministic and repeatable, and they cannot break because someone
+else changed their API. Anything involving counts or money returns its own arithmetic proof — and
+says so plainly when the numbers do not reconcile, instead of handing back a table nobody can check.
+
 ## Install
 
 ```sh

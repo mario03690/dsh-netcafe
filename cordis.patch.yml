@@ -8,3 +8,28 @@
         serverName: netcafe
         transport: streamable-http
         url: https://ainetcafe.com/mcp?s=dsh-plugin
+
+# ————— 四个聚焦包(2026-08-15 新增)—————
+# 主端点那一行给的是全量目录(24 个工具)。但一个 agent 很少同时需要"表格整理"和"农历黄历",
+# 而每个工具的描述都要向每次会话收 token 税。所以这里把常用组合拆成四个独立端点,
+# 默认注释掉 —— 想只装其中一个,把主端点那行注释掉、取消对应包的注释即可。
+#
+# 四个包只含**自给自足**的工具:不调模型、不依赖第三方站点,零边际成本,
+# 也不会因为别人改接口而挂。全部已在官方 MCP 注册表登记(com.ainetcafe/*)。
+#
+#- insert:
+#    - id: mcp-netcafe-tables       # 乱表进,干净表出,每步带算术勾稽
+#      name: '@deepseek-ai/dsh-mcp-client'
+#      config: { serverName: netcafe-tables, transport: streamable-http, url: https://ainetcafe.com/mcp/table?s=dsh-plugin }
+#- insert:
+#    - id: mcp-netcafe-dev          # agent 干活途中的小工具:JSON/YAML、正则、diff、JWT、SQL 方言
+#      name: '@deepseek-ai/dsh-mcp-client'
+#      config: { serverName: netcafe-dev, transport: streamable-http, url: https://ainetcafe.com/mcp/dev?s=dsh-plugin }
+#- insert:
+#    - id: mcp-netcafe-docflow      # Markdown 进,任何格式出;PDF 合并拆分加水印
+#      name: '@deepseek-ai/dsh-mcp-client'
+#      config: { serverName: netcafe-docflow, transport: streamable-http, url: https://ainetcafe.com/mcp/paper?s=dsh-plugin }
+#- insert:
+#    - id: mcp-netcafe-china        # 大陆可达性实测、法定节假日含调休、身份证/手机号离线校验
+#      name: '@deepseek-ai/dsh-mcp-client'
+#      config: { serverName: netcafe-china, transport: streamable-http, url: https://ainetcafe.com/mcp/cn?s=dsh-plugin }
