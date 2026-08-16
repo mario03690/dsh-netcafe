@@ -32,6 +32,15 @@ Full list: <https://ainetcafe.com/tools>
 
 ## Or install just one pack
 
+Each pack is also a standalone repo — install exactly one capability set, pay the context cost of nothing else:
+[dsh-china-facts](https://github.com/mario03690/dsh-china-facts) ·
+[dsh-watch](https://github.com/mario03690/dsh-watch) ·
+[dsh-memory](https://github.com/mario03690/dsh-memory) ·
+[dsh-docflow](https://github.com/mario03690/dsh-docflow) ·
+[dsh-tables](https://github.com/mario03690/dsh-tables) ·
+[dsh-imagegen](https://github.com/mario03690/dsh-imagegen) (image gen, free trial)
+
+
 One `dsh` profile rarely needs both spreadsheet cleanup and the Chinese lunar calendar, and every
 tool description costs tokens on every session. So the same tools are also served as four focused
 endpoints — pick one and you only pay the context cost of what you actually use.
