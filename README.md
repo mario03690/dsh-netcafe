@@ -38,7 +38,10 @@ Each pack is also a standalone repo — install exactly one capability set, pay 
 [dsh-memory](https://github.com/mario03690/dsh-memory) ·
 [dsh-docflow](https://github.com/mario03690/dsh-docflow) ·
 [dsh-tables](https://github.com/mario03690/dsh-tables) ·
-[dsh-imagegen](https://github.com/mario03690/dsh-imagegen) (image gen, free trial)
+[dsh-imagegen](https://github.com/mario03690/dsh-imagegen) (image gen, free trial) ·
+[dsh-adversarial-review](https://github.com/mario03690/dsh-adversarial-review) ·
+[dsh-product-planning](https://github.com/mario03690/dsh-product-planning) ·
+[dsh-code-review](https://github.com/mario03690/dsh-code-review)
 
 
 One `dsh` profile rarely needs both spreadsheet cleanup and the Chinese lunar calendar, and every
