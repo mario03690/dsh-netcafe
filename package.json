@@ -1,6 +1,6 @@
 {
   "name": "dsh-netcafe",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "type": "module",
   "description": "DeepSeek Harness bundle for AI NetCafé's hosted tools. One install for the full catalogue, or pick one of four focused packs (tables, dev kit, doc flow, China facts) so you only pay the context cost of what you use.",
   "keywords": [

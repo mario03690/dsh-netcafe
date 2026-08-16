@@ -12,8 +12,9 @@ to hand-write the YAML. If you'd rather write those six lines yourself,
 
 ## What you get
 
-Tools register as `mcp__netcafe__<name>`. The main endpoint exposes 24 curated tools; a few worth
-naming:
+Tools register as `mcp__netcafe__<name>`. **Start with `what_can_you_do`** — describe your task in
+any language and it returns exactly which tools here do it, with ready-to-run calls (deterministic,
+free, never rate-limited). The main endpoint exposes the curated core set; a few worth naming:
 
 | Tool | What it does |
 |---|---|
@@ -21,6 +22,7 @@ naming:
 | `extract_statement` | Bank/credit statement PDF → structured transactions, **with an arithmetic reconciliation check** (opening + credits − debits = closing). If it doesn't balance, it says so and points at the row where the running total first breaks, instead of handing you clean-looking wrong data. |
 | `extract_tables` | Tables out of PDFs, with schema alignment — give it a target column set and heterogeneous documents come back on the same columns. Rows it isn't sure about are flagged, not guessed. |
 | `transpile_sql` | SQL between dialects (mysql, postgres, bigquery, snowflake, clickhouse, doris, starrocks, …). Deterministic — a real parser, not a model — so the same input always gives the same output, and syntax errors come back with line and column. |
+| `create_task` (watch_reachability) | Subscribe a URL to **daily China-reachability checks for 30 days** — notified only on state change. Pair it with the live README badge: `![China](https://ainetcafe.com/badge/china/<host>)`, refreshed daily. Weekly public report: <https://ainetcafe.com/lab/china-weekly> |
 | `china_reachability` | Whether a URL is reachable **from a real mainland-China network vantage point**, with latency, HTTP status and the IP that China's DNS resolves to. The server genuinely sits on a China Mobile backbone; this is not a guess from an overseas VPS. |
 | `check_resume` | Whether an ATS can actually parse a résumé (text extractable, contacts findable, multi-column layouts, tables). Rule-based and reproducible — same file, same score tomorrow. |
 | `remember` / `recall` | Cross-session memory. Keyed to your AllRouter key or an anonymous workspace token, so a later session — or a different machine — picks up where you left off. |
@@ -76,8 +78,9 @@ That removes the bundle's layer; no state is left behind on your machine. Anythi
 
 ## Supported versions
 
-- Tested against `@deepseek-ai/dsh-mcp-client@0.0.1-rc.1` (the version published 2026-08-10) and the
-  developer-preview `dsh` from that same window.
+- Built against `@deepseek-ai/dsh-mcp-client@0.0.1-rc.1`; **dsh v0.1 developer preview (released
+  2026-08-13, Cordis v4) uses the same MCP client config shape**, which is the only surface this
+  bundle touches. If a later preview changes it, open an issue — same-day fix.
 - **dsh is in developer preview and its maintainers explicitly warn about compatibility-breaking
   changes.** This bundle deliberately depends only on the MCP client's config shape — the narrowest
   surface available — but if dsh renames or restructures that plugin, this will break until updated.
