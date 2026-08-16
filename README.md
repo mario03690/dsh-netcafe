@@ -1,5 +1,7 @@
 # dsh-netcafe
 
+[![China: reachable](https://ainetcafe.com/badge/china/ainetcafe.com)](https://ainetcafe.com/watch-cn?s=badge-own)
+
 A [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) **bundle** that adds
 [AI NetCafé](https://ainetcafe.com)'s hosted outcome tools to your `dsh` profile in one install.
 
