@@ -1,6 +1,6 @@
 # 一条 mcp-client 实例,指向 AI NetCafé 的托管工具服务器。
-# 工具会以 mcp__netcafe__<name> 注册;23 个名字加前缀后都在 dsh 的 64 字符上限内,
-# 不会被截断或加哈希后缀(实测)。
+# 工具会以 mcp__netcafe__<name> 注册;34 个名字加前缀后都在 dsh 的 64 字符上限内,
+# 不会被截断或加哈希后缀(实测 2026-08-19,数字取自生产 tools/list,不手写)。
 - insert:
     - id: mcp-netcafe
       name: '@deepseek-ai/dsh-mcp-client'
@@ -10,7 +10,7 @@
         url: https://ainetcafe.com/mcp?s=dsh-plugin
 
 # ————— 四个聚焦包(2026-08-15 新增)—————
-# 主端点那一行给的是全量目录(24 个工具)。但一个 agent 很少同时需要"表格整理"和"农历黄历",
+# 主端点那一行给的是全量目录(34 个工具)。但一个 agent 很少同时需要"表格整理"和"农历黄历",
 # 而每个工具的描述都要向每次会话收 token 税。所以这里把常用组合拆成四个独立端点,
 # 默认注释掉 —— 想只装其中一个,把主端点那行注释掉、取消对应包的注释即可。
 #
@@ -18,11 +18,11 @@
 # 也不会因为别人改接口而挂。全部已在官方 MCP 注册表登记(com.ainetcafe/*)。
 #
 #- insert:
-#    - id: mcp-netcafe-tables       # 乱表进,干净表出,每步带算术勾稽
+#    - id: mcp-netcafe-tables       # 15 个:对账/去重/xlsx 读写,每步带算术自证
 #      name: '@deepseek-ai/dsh-mcp-client'
 #      config: { serverName: netcafe-tables, transport: streamable-http, url: https://ainetcafe.com/mcp/table?s=dsh-plugin }
 #- insert:
-#    - id: mcp-netcafe-dev          # agent 干活途中的小工具:JSON/YAML、正则、diff、JWT、SQL 方言
+#    - id: mcp-netcafe-dev          # 14 个:JSON/YAML、正则、diff、JWT、SQL 方言、截图
 #      name: '@deepseek-ai/dsh-mcp-client'
 #      config: { serverName: netcafe-dev, transport: streamable-http, url: https://ainetcafe.com/mcp/dev?s=dsh-plugin }
 #- insert:

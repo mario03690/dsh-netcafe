@@ -50,10 +50,24 @@ endpoints — pick one and you only pay the context cost of what you actually us
 
 | Pack | Endpoint | What it is |
 |---|---|---|
-| Tables | `/mcp/table` | Messy CSV in, clean checkable table out. Dedupe, merge, transpose, wide→long, find what differs between two tables, reconcile two ledgers. |
+| Tables | `/mcp/table` | **Reconciliation that refuses to guess.** Match a bank statement against a ledger with no shared reference — one invoice paid in instalments, one payment covering several invoices. Ambiguous splits are reported, never forced. Reads and writes real `.xlsx` (dates restored, leading zeros kept). Also: entity dedupe, table diff, messy-CSV cleanup. |
 | Dev kit | `/mcp/dev` | JSON↔YAML, validate JSON, line diff, regex test, JWT decode, SQL dialect transpile, timezone and unit conversion. |
-| Doc flow | `/mcp/paper` | Markdown → PDF / Word / PowerPoint / EPUB / HTML, and PDFs merged, split, rotated, watermarked. |
+| Doc flow | `/mcp/docs` | Markdown → PDF / Word / PowerPoint / EPUB / HTML, and PDFs merged, split, rotated, watermarked. |
 | China facts | `/mcp/cn` | Mainland reachability from a real China backbone, statutory holidays **including make-up workdays**, offline ID and mobile-number validation, lunar calendar. |
+
+### Making a one-off check permanent
+
+Every tool above is a single call and free. What is not free is having something **keep
+running after your session ends** — re-checking a page, re-running a reconciliation each
+month, watching whether an endpoint is still reachable from mainland China — and telling
+you only when the answer **changes**.
+
+```
+create_task(kind="reachability", input="https://your-api.com")
+```
+
+That needs a workspace token (`?w=ws_...` on the MCP URL). The difference is not the
+capability; it is who keeps it alive between your sessions.
 
 To use one instead of the full catalogue, comment out the `mcp-netcafe` row in
 `cordis.patch.yml` and uncomment the pack you want — the rows are already there.
