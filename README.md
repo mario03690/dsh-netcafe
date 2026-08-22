@@ -80,6 +80,56 @@ our own servers, so results are deterministic and repeatable, and they cannot br
 else changed their API. Anything involving counts or money returns its own arithmetic proof — and
 says so plainly when the numbers do not reconcile, instead of handing back a table nobody can check.
 
+<!-- TOOLS:BEGIN -->
+## What's in this pack
+
+34 tools, read from the live endpoint on 2026-08-22 — **this table is generated, not hand-written**, so it cannot drift away from what `tools/list` actually returns. The **Arguments** column is what the tool genuinely reads; it comes from the tool's own declared input schema.
+
+| Tool | What it does | Arguments | Price / call |
+|---|---|---|---|
+| `what_can_you_do` | Describe a task in plain language (any language) and get back exactly which tools on this server do it, with ready- | `task` | — |
+| `list_apps` | List the open-source AI applications hosted and ready to run at AI NetCafé (ainetcafe.com). Each one normally requi | `category` | — |
+| `get_app` | Full details of one hosted application: what it does, how to use it, measured benchmark scores, source repository,  | `slug` | — |
+| `ask_model` | Send a prompt to one specific large language model and get the answer plus its exact cost in USD. Useful when you w | `prompt`, `model`, `system`, `max_tokens` | — |
+| `compare_models` | Run one prompt across multiple LLMs in parallel and return every answer side by side with its real measured cost an | `prompt`, `models`, `system` | — |
+| `list_models` | List every model callable through AI NetCafé with its input/output price per million tokens, so you can pick by cos | `tier` | — |
+| `remember` | Persist a durable memory: an architecture decision, a stable user preference, a verified bug fix, or an important d | `content`, `kind`, `project` | — |
+| `recall` | Retrieve previously stored memories, optionally filtered by search query and/or project. Call at the start of work  | `query`, `project`, `limit` | — |
+| `web_search` | Search the live web through a self-hosted SearXNG meta-search (aggregates dozens of engines, no tracking). Returns  | `query`, `max_results` | — |
+| `fetch_page` | Fetch any public URL and return LLM-ready clean Markdown (rendered via Crawl4AI, handles JS pages). Use after web_s | `url` | — |
+| `model_costs` | What one call actually costs on each model, measured. Vendors publish per-million-token list prices, but a call's c | `days` | — |
+| `ai_visibility` | Audit a URL for AI visibility: which AI crawlers robots.txt actually allows (parsed per user-agent group, not keywo | `url` | $0.003 |
+| `pdf_to_markdown` | Convert a PDF (or a scanned page image) into clean Markdown that keeps headings, lists and tables, and puts multi-c | `url` | $0.02 |
+| `extract_tables` | Extract tables from a PDF into structured rows (JSON + CSV). Pass fields to force a fixed set of columns — that ali | `url`, `fields` | $0.02 |
+| `extract_statement` | Turn a bank statement or transaction PDF into a clean transaction table (JSON + CSV), then cross-check it: opening  | `url` | $0.03 |
+| `json_yaml` | Converts JSON to YAML or YAML to JSON. It works out which one you gave it, so you do not have to say. A parse failu | `text`, `to` | $0.001 |
+| `validate_json` | Checks that text parses as JSON, and optionally that required keys are present with the right top-level types. Retu | `text`, `schema` | $0.001 |
+| `diff_text` | Returns which lines were added and which were removed, with line numbers — computed with a longest-common-subsequen | `a`, `b` | $0.002 |
+| `jwt_decode` | Decodes the header and payload of a JWT and reports issued-at / expiry as readable timestamps plus seconds remainin | `token` | $0.001 |
+| `regex_test` | Runs a regular expression against sample text and returns every match with its position and capture groups (named g | `pattern`, `text`, `flags` | $0.001 |
+| `diff_tables` | Matches rows across two CSVs on a key column and reports three things: keys only in A, keys only in B, and keys in  | `url_a`, `url_b`, `text_a`, `text_b`, `key` | $0.003 |
+| `clean_table` | Tidies a spreadsheet export: removes duplicate rows, trims whitespace (half-width and full-width — Chinese exports  | `url`, `text`, `ops`, `keep`, `split_column`, `split_by` | $0.003 |
+| `merge_tables` | Combines up to 20 CSVs into a single table. Headers do not have to match: columns are unioned and a file missing a  | `urls`, `texts` | $0.004 |
+| `reconcile_ledger` | Reconciles two sets of records — your books against a bank, platform, or supplier statement. Matches rows on a key  | `url_a`, `url_b`, `text_a`, `text_b`, `key`, `amount` | $0.006 |
+| `extract_invoices` | Give it up to 20 invoice URLs (PDF or page images) and get back one table ready to post: number, date, seller, buye | `urls` | $0.05 |
+| `create_task` | Create a task that runs on a schedule in our cloud — you do not keep anything running. It only notifies you when th | `kind`, `input`, `interval_seconds`, `notify_url` | — |
+| `list_tasks` | Show the scheduled tasks on this workspace, when each runs next, how many times it has run and what it has cost so  | — (no arguments) | — |
+| `get_task_runs` | Recent runs of one scheduled task: what it returned, whether the result changed, and what each run cost. | `task_id`, `limit` | — |
+| `delete_task` | Stop and remove a scheduled task and its run history. | `task_id` | — |
+| `transpile_sql` | Convert a SQL statement from one dialect to another — mysql, postgres, sqlite, tsql, oracle, snowflake, bigquery, r | `sql`, `read`, `write` | $0.001 |
+| `china_reachability` | Fetch a URL from a real mainland-China network egress and report HTTP status, latency and China DNS resolution. Ans | `url` | $0.003 |
+| `render_diagram` | Turn diagram-as-code into an image: Mermaid, PlantUML, Graphviz/DOT, C4, Excalidraw and 20+ more (self-hosted Kroki | `source`, `type`, `format` | — |
+| `check_job` | Get the status or result of a job started by deep_research, translate_pdf, or make_slides. Poll every 15-30 seconds | `job_id` | — |
+| `build_app` | Turn one plain-language description into a LIVE single-page web tool: code is generated, deployed to managed hostin | `description`, `name`, `visibility`, `refine` | — |
+
+`—` in the price column means the tool is not metered per call (session/trial-gated instead). Failed calls are never charged. Check it yourself:
+
+```sh
+curl -s -X POST https://ainetcafe.com/mcp -H 'content-type: application/json' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/list"}'
+```
+<!-- TOOLS:END -->
+
 ## Install
 
 ```sh
